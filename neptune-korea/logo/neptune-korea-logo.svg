@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 412" role="img" aria-label="NEPTUNE KOREA">
+<rect width="1200" height="412" fill="#FFFFFF"/>
+<defs>
+  <clipPath id="shield-clip"><path d="M110 60 H270 Q290 60 290 80 V200 Q290 300 190 352 Q90 300 90 200 V80 Q90 60 110 60 Z"/></clipPath>
+</defs>
+<path d="M110 60 H270 Q290 60 290 80 V200 Q290 300 190 352 Q90 300 90 200 V80 Q90 60 110 60 Z" fill="#0B2545"/>
+<g clip-path="url(#shield-clip)" fill="none" stroke="#13A3B4" stroke-width="9" stroke-linecap="round">
+  <path d="M80 262 q27 -16 55 0 t55 0 t55 0 t55 0 t55 0"/>
+  <path d="M80 290 q27 -16 55 0 t55 0 t55 0 t55 0 t55 0" opacity="0.75"/>
+  <path d="M80 318 q27 -16 55 0 t55 0 t55 0 t55 0 t55 0" opacity="0.5"/>
+</g>
+<g fill="none" stroke="#C9A227" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="190" y1="112" x2="190" y2="246"/>
+  <path d="M145 128 V168 Q145 200 190 200 Q235 200 235 168 V128"/>
+</g>
+<g fill="#C9A227">
+  <path d="M190 84 L204 118 L176 118 Z"/>
+  <path d="M145 100 L159 134 L131 134 Z"/>
+  <path d="M235 100 L249 134 L221 134 Z"/>
+</g>
+<path d="M110 60 H270 Q290 60 290 80 V200 Q290 300 190 352 Q90 300 90 200 V80 Q90 60 110 60 Z" fill="none" stroke="#C9A227" stroke-width="4"/>
+<text x="340" y="218" font-family="Georgia, 'Liberation Serif', 'DejaVu Serif', serif" font-size="120" font-weight="700" letter-spacing="10" fill="#0B2545">NEPTUNE</text>
+<text x="346" y="284" font-family="Georgia, 'Liberation Serif', 'DejaVu Serif', serif" font-size="50" letter-spacing="30" fill="#13A3B4">KOREA</text>
+<line x1="344" y1="312" x2="972" y2="312" stroke="#C9A227" stroke-width="2"/>
+<text x="344" y="352" font-family="'Liberation Sans', Arial, sans-serif" font-size="25" letter-spacing="7" fill="#C9A227">MARINE &amp; CORPORATE INSURANCE</text>
+</svg>
