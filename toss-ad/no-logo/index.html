@@ -247,7 +247,8 @@
 
   <footer>
     <p><b data-f="company"></b> 소속 보험설계사 <b data-f="advisorName"></b><br>
-       설계사 등록번호 <span data-f="regNo"></span> · 연락처 <span data-f="phone"></span></p>
+       설계사 등록번호 <span data-f="regNo"></span> · 연락처 <span data-f="phone"></span><br>
+       소속 대리점 <span data-f="agency"></span> (등록번호 <span data-f="agencyRegNo"></span>)</p>
     <br>
     <p>· 보험계약 체결 전 상품설명서 및 약관을 반드시 읽어보시기 바랍니다.<br>
        · 기존 보험계약을 해지하고 새 계약을 체결하면 보험인수가 거절되거나, 보험료가 오르거나, 보장내용이 달라질 수 있습니다.<br>
@@ -269,13 +270,15 @@
    여기만 바꾸세요 — 노란색 [ ] 항목은 실제 정보로 교체
    ====================================================== */
 const INFO = {
-  company:     "[소속 회사]",
+  company:     "토스인슈어런스",
   advisorName: "[이름]",
   phone:       "010-0000-0000",
   kakaoUrl:    "https://open.kakao.com/o/XXXXXXX",   // 카카오톡 오픈채팅 또는 채널 주소
   address:     "[사무실 주소]",
   hours:       "평일 09:00–19:00 · 주말 예약 상담",
   mapQuery:    "[사무실 주소]",                        // 네이버 지도 검색어
+  agency:      "토스인슈어런스(주) 보험대리점",
+  agencyRegNo: "2018110037호",                         // 대리점 등록번호
   regNo:       "[설계사 등록번호]",
   reviewNo:    "[심의필 번호 — 소속 회사 준법감시 심의 후 기재]"
 };
