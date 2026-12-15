@@ -182,7 +182,7 @@
     <h2>4가지 방법 중<br>편한 걸로 연락 주세요</h2>
     <div class="contact">
       <a class="cbtn tel" data-href="tel"><span class="em"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg></span><b>전화 상담</b><span data-f="phone"></span></a>
-      <a class="cbtn kakao" data-href="kakao" target="_blank" rel="noopener"><span class="em"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg></span><b>카톡 상담</b><span>오픈채팅으로 편하게</span></a>
+      <a class="cbtn kakao" data-href="kakao" target="_blank" rel="noopener"><span class="em"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg></span><b>카톡 상담</b><span data-f="kakaoHint">오픈채팅으로 편하게</span></a>
       <a class="cbtn" href="#reserve"><span class="em"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><b>상담 예약</b><span>원하는 시간에 연락</span></a>
       <a class="cbtn" href="#visit"><span class="em"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-12a7 7 0 00-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span><b>방문 상담</b><span>마산·거제·진해 방문</span></a>
     </div>
@@ -271,15 +271,16 @@
    ====================================================== */
 const INFO = {
   company:     "토스인슈어런스",
-  advisorName: "[이름]",
-  phone:       "010-0000-0000",
-  kakaoUrl:    "https://open.kakao.com/o/XXXXXXX",   // 카카오톡 오픈채팅 또는 채널 주소
-  address:     "[사무실 주소]",
+  advisorName: "박원희",
+  phone:       "010-5924-9200",
+  kakaoUrl:    "",                                    // 오픈채팅 링크(https://open.kakao.com/o/...)를 받으면 여기에 넣기
+  kakaoName:   "[2377] toss IA 박원희",                // 링크가 없을 때 카톡에서 검색할 이름
+  address:     "천안 서북구 봉정로 321 효성골든프라자 5층",
   hours:       "평일 09:00–19:00 · 주말 예약 상담",
-  mapQuery:    "[사무실 주소]",                        // 네이버 지도 검색어
+  mapQuery:    "천안 서북구 봉정로 321",                        // 네이버 지도 검색어
   agency:      "토스인슈어런스(주) 보험대리점",
   agencyRegNo: "2018110037호",                         // 대리점 등록번호
-  regNo:       "[설계사 등록번호]",
+  regNo:       "20250873080004",
   reviewNo:    "[심의필 번호 — 소속 회사 준법감시 심의 후 기재]"
 };
 /* ====================================================== */
@@ -290,12 +291,29 @@ const links = {
   kakao: INFO.kakaoUrl,
   map:   "https://map.naver.com/p/search/" + encodeURIComponent(INFO.mapQuery)
 };
+INFO.kakaoHint = INFO.kakaoUrl ? "오픈채팅으로 편하게" : "카톡 검색: " + INFO.kakaoName;
 document.querySelectorAll("[data-f]").forEach(el => {
   const v = INFO[el.dataset.f] || "";
   el.textContent = v;
   if (v.startsWith("[")) el.classList.add("ph");
 });
-document.querySelectorAll("[data-href]").forEach(a => a.href = links[a.dataset.href]);
+document.querySelectorAll("[data-href]").forEach(a => {
+  if (a.dataset.href === "kakao" && !INFO.kakaoUrl) {
+    a.href = "#"; a.removeAttribute("target");
+    a.addEventListener("click", e => { e.preventDefault(); copyKakao(); });
+  } else a.href = links[a.dataset.href];
+});
+function copyKakao(){
+  const done = () => toast("'" + INFO.kakaoName + "' 복사됨 · 카카오톡에서 검색해 주세요");
+  if (navigator.clipboard) navigator.clipboard.writeText(INFO.kakaoName).then(done, done); else done();
+  setTimeout(() => { location.href = "kakaotalk://"; }, 900);
+}
+function toast(msg){
+  const t = document.createElement("div");
+  t.textContent = msg;
+  t.style.cssText = "position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:99;max-width:88%;text-align:center;background:#0d1b3d;color:#fff;padding:12px 16px;border-radius:12px;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.2)";
+  document.body.appendChild(t); setTimeout(() => t.remove(), 2600);
+}
 
 document.getElementById("rf").addEventListener("submit", e => {
   e.preventDefault();
