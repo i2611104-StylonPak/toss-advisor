@@ -184,7 +184,7 @@
       <a class="cbtn tel" data-href="tel"><span class="em"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg></span><b>전화 상담</b><span data-f="phone"></span></a>
       <a class="cbtn kakao" data-href="kakao" target="_blank" rel="noopener"><span class="em"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg></span><b>카톡 상담</b><span data-f="kakaoHint">오픈채팅으로 편하게</span></a>
       <a class="cbtn" href="#reserve"><span class="em"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><b>상담 예약</b><span>원하는 시간에 연락</span></a>
-      <a class="cbtn" href="#visit"><span class="em"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-12a7 7 0 00-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span><b>방문 상담</b><span>마산·거제·진해 방문</span></a>
+      <a class="cbtn" href="#visit"><span class="em"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-12a7 7 0 00-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span><b>방문 상담</b><span>직접 찾아가요</span></a>
     </div>
   </section>
 
@@ -204,7 +204,7 @@
       </label>
       <label>상담 방식
         <select name="way">
-          <option>전화 상담</option><option>카카오톡 상담</option><option>방문 상담 (제가 찾아가요)</option><option>사무실 방문</option>
+          <option>전화 상담</option><option>카카오톡 상담</option><option>방문 상담 (찾아가 드려요)</option>
         </select>
       </label>
       <label>희망 날짜·시간<input name="when" placeholder="예) 12/15 오후 3시 이후"></label>
@@ -224,14 +224,14 @@
   <!-- VISIT -->
   <section id="visit" class="reveal" style="padding-top:8px">
     <p class="eyebrow">방문 상담</p>
-    <h2>찾아가거나,<br>오셔도 좋아요</h2>
+    <h2>마산·거제·진해로<br>직접 찾아가요</h2>
     <div class="visit">
       <dl>
-        <dt>상담 지역</dt><dd>마산 · 거제 · 진해 (창원 인근 출장 가능)</dd>
-        <dt>사무실</dt><dd data-f="address"></dd>
+        <dt>방문 지역</dt><dd>마산 · 거제 · 진해 (창원 인근도 가능)</dd>
+        <dt>방문 장소</dt><dd>댁, 직장, 근처 카페 등 편하신 곳</dd>
         <dt>상담 시간</dt><dd data-f="hours"></dd>
       </dl>
-      <a class="map" data-href="map" target="_blank" rel="noopener">지도에서 사무실 위치 보기</a>
+      <a class="map" href="#reserve">방문 상담 예약하기</a>
     </div>
   </section>
 
@@ -275,9 +275,7 @@ const INFO = {
   phone:       "010-5924-9200",
   kakaoUrl:    "",                                    // 오픈채팅 링크(https://open.kakao.com/o/...)를 받으면 여기에 넣기
   kakaoName:   "[2377] toss IA 박원희",                // 링크가 없을 때 카톡에서 검색할 이름
-  address:     "천안 서북구 봉정로 321 효성골든프라자 5층",
   hours:       "평일 09:00–19:00 · 주말 예약 상담",
-  mapQuery:    "천안 서북구 봉정로 321",                        // 네이버 지도 검색어
   agency:      "토스인슈어런스(주) 보험대리점",
   agencyRegNo: "2018110037호",                         // 대리점 등록번호
   regNo:       "20250873080004",
@@ -288,8 +286,7 @@ const INFO = {
 const digits = INFO.phone.replace(/[^0-9]/g, "");
 const links = {
   tel:   "tel:" + digits,
-  kakao: INFO.kakaoUrl,
-  map:   "https://map.naver.com/p/search/" + encodeURIComponent(INFO.mapQuery)
+  kakao: INFO.kakaoUrl
 };
 INFO.kakaoHint = INFO.kakaoUrl ? "오픈채팅으로 편하게" : "카톡 검색: " + INFO.kakaoName;
 document.querySelectorAll("[data-f]").forEach(el => {
