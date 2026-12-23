@@ -105,7 +105,9 @@
   details[open] summary::after{content:"–"}
   details p{margin-top:10px;color:var(--sub);font-size:14.5px}
 
-  footer{padding:28px 22px 40px;background:#0d1b3d;color:#aab4cc;font-size:12px;line-height:1.7}
+  footer{padding:28px 22px 40px;background:#0d1b3d;color:#c9d1e4;font-size:13px;line-height:1.7}
+  footer .req{margin-bottom:12px}
+  .notice{margin-top:12px;font-size:13px;line-height:1.6;color:#e3ecff}
   footer b{color:#fff}
   footer .ph{color:#ffd36b}
 
@@ -152,10 +154,11 @@
     <h2>이런 분께 추천해요</h2>
     <ul>
       <li>보험이 몇 개인지, 뭐가 있는지 잘 모르겠다</li>
-      <li>보험료가 부담되는데 줄여도 되는지 궁금하다</li>
+      <li>가입한 보험이 지금 나에게 맞는지 궁금하다</li>
       <li>부모님·자녀 보험까지 한 번에 점검하고 싶다</li>
       <li>실손보험, 제대로 청구하고 있는지 궁금하다</li>
     </ul>
+    <p class="notice">실비보험은 자기부담금을 제외한 금액을 보장하는 보험입니다.</p>
   </div>
 
   <!-- PROCESS -->
@@ -202,7 +205,7 @@
         </select>
       </label>
       <label>희망 날짜·시간<input name="when" placeholder="예) 12/15 오후 3시 이후"></label>
-      <label>궁금한 점 (선택)<textarea name="memo" rows="3" placeholder="예) 실손보험 점검, 부모님 보험 정리"></textarea></label>
+      <label>궁금한 점 (선택)<textarea name="memo" rows="3" placeholder="예) 보험 정리, 부모님 보험 점검"></textarea></label>
       <label class="agree"><input type="checkbox" name="ok" required>
         상담 연락을 위해 이름·희망시간을 문자로 보내는 데 동의합니다. 입력한 내용은 이 페이지에 저장되지 않고, 휴대폰 문자앱으로만 전달됩니다.</label>
       <button class="submit" type="submit">문자로 예약 보내기</button>
@@ -235,15 +238,14 @@
   </section>
 
   <footer>
-    <p><b data-f="company"></b> 소속 보험설계사 <b data-f="advisorName"></b><br>
-       설계사 등록번호 <span data-f="regNo"></span> · 연락처 <a href="tel:01059249200" data-f="phone" style="color:#fff;text-decoration:underline"></a><br>
-       소속 대리점 <span data-f="agency"></span> (등록번호 <span data-f="agencyRegNo"></span>)</p>
-    <br>
-    <p>· 보험계약 체결 전 상품설명서 및 약관을 반드시 읽어보시기 바랍니다.<br>
-       · 기존 보험계약을 해지하고 새 계약을 체결하면 보험인수가 거절되거나, 보험료가 오르거나, 보장내용이 달라질 수 있습니다.<br>
-       · 보험상품은 보험사별로 보장 내용과 보험료가 다를 수 있습니다.</p>
-    <br>
-    <p>광고심의 <span data-f="reviewNo"></span></p>
+    <p class="req">토스인슈어런스(주) 보험대리점 (등록번호 2018110037호)</p>
+    <p class="req">보험설계사 박원희 (고유번호 XXXXXXXXXXX) · 연락처 <a href="tel:01059249200" style="color:#fff;text-decoration:underline">010-5924-9200</a></p>
+    <p class="req">[승환계약 관련 유의 안내] 보험계약자가 기존 보험계약을 해지하고 새로운 보험계약을 체결하는 경우<br>
+       ①질병이력, 연령증가 등으로 가입이 거절되거나 보험료가 인상될 수 있습니다.<br>
+       ②가입상품에 따라 새로운 면책기간 적용 및 보장 제한 등 기타 불이익이 발생할 수 있습니다.</p>
+    <p class="req">보험계약 체결 전 상품설명서 및 약관을 반드시 읽어보시기 바랍니다.</p>
+    <p class="req">토스인슈어런스 준법감시인 심의필 XXXXXX XXXXXXXXXXX(20XX.XX.XX ~ 20XX.XX.XX)</p>
+    <p class="req">본 광고는 광고심의기준을 준수하였으며, 유효기간은 심의일로부터 1년입니다.</p>
   </footer>
 </div>
 
@@ -265,10 +267,8 @@ const INFO = {
   kakaoUrl:    "https://open.kakao.com/o/ske17B1i",   // 카카오톡 오픈채팅 링크 (비우면 이름 복사 방식으로 바뀜)
   kakaoName:   "[2377] toss IA 박원희",                // 링크가 없을 때 카톡에서 검색할 이름
   hours:       "평일 09:00–19:00 · 주말 예약 상담",
-  agency:      "토스인슈어런스(주) 보험대리점",
-  agencyRegNo: "2018110037호",                         // 대리점 등록번호
-  regNo:       "20250873080004",
-  reviewNo:    "[심의필 번호 — 소속 회사 준법감시 심의 후 기재]"
+  // 대리점 등록번호·설계사 고유번호·심의필 번호·필수 안내문구는 아래 <footer>에 직접 적혀 있어요.
+  // 심의 승인 후 footer의 XXXXXX 부분을 실제 번호로 바꾸세요.
 };
 /* ====================================================== */
 
